@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Extremed Graphics</title>
-<meta name="description" content="Extremed Graphics — home of Brick to Brush, the home illustration project. Send a photo of your home; get a hand-drawn illustration and the guide to print, mat, and frame it yourself.">
+<meta name="description" content="Extremed Graphics — a graphics crew. Its projects, its news, and its list, from Extremed Graphics, Home Edition.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Londrina+Solid:wght@400;900&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#141414; --black:#060606; --cream:#FFF6DE; --yellow:#FFD23F; --mint:#7FD1AE;
@@ -14,101 +14,89 @@
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--black);color:var(--cream);
-       font-family:"Fredoka",Helvetica,Arial,sans-serif;line-height:1.55}
+       font-family:"Londrina Solid",Helvetica,Arial,sans-serif;line-height:1.55}
   .chip{display:inline-block;color:var(--ink);
         font-family:"Bungee",sans-serif;font-size:.8rem;letter-spacing:.14em;
         padding:7px 14px 6px;text-transform:uppercase}
   .chip.y{background:var(--yellow)} .chip.m{background:var(--mint)} .chip.s{background:var(--sky)}
+  .chip.o{background:var(--orange)}
+  /* HEADER */
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;
+         padding:16px 24px;border-bottom:3px solid var(--yellow);flex-wrap:wrap}
+  header .brand img{width:190px;height:auto;display:block}
+  nav{display:flex;gap:10px;flex-wrap:wrap}
+  nav a{color:var(--ink);text-decoration:none;font-family:"Bungee",sans-serif;
+        font-size:.78rem;letter-spacing:.12em;padding:7px 13px 6px;text-transform:uppercase}
+  nav a.nl1{background:var(--yellow)} nav a.nl2{background:var(--mint)} nav a.nl3{background:var(--sky)}
   /* HERO */
-  .hero{text-align:center;padding:58px 24px 50px}
+  .hero{text-align:center;padding:54px 24px 8px}
   .hero img.wordmark{width:min(780px,95%);height:auto}
-  /* B2B */
-  .b2b{max-width:920px;margin:0 auto;padding:26px 24px 8px;text-align:center}
-  .b2b .panel{max-width:560px;margin:14px auto 0;padding:10px 20px 0}
-  .b2b .panel img{width:min(360px,86%);height:auto}
-  .coverline{font-size:1.35rem;font-style:italic;max-width:640px;margin:30px auto 0;color:var(--cream)}
-  /* STEPS */
-  .steps{max-width:920px;margin:0 auto;padding:48px 24px 0}
-  .steps .hd{text-align:center}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
-  .card{border:3px solid var(--ink);padding:22px 20px;color:var(--ink)}
-  .card.c1{background:var(--mint);box-shadow:8px 8px 0 var(--red)}
-  .card.c2{background:var(--sky);box-shadow:8px 8px 0 var(--yellow)}
-  .card.c3{background:var(--orange);box-shadow:8px 8px 0 var(--teal)}
-  .card .n{font-family:"Titan One",sans-serif;font-size:2rem;line-height:1}
-  .card p{margin:10px 0 0;font-weight:700;font-size:1.05rem}
-  /* PRICES */
-  .prices{margin-top:62px;padding:40px 24px;text-align:center;border-top:3px solid var(--yellow);
-          border-bottom:3px solid var(--yellow)}
-  .prices .row{font-family:"Titan One",sans-serif;font-size:clamp(1.15rem,3.4vw,1.7rem);letter-spacing:.02em}
-  .prices .row .y{color:var(--yellow)} .prices .row .m{color:var(--mint)} .prices .row .o{color:var(--orange)}
-  .prices .sizes{margin-top:10px;font-size:1.05rem;color:var(--cream)}
-  /* SIGNUP */
-  .signup{padding:56px 24px 64px;text-align:center}
-  .signup .panel{background:var(--yellow);border:3px solid var(--yellow);color:var(--ink);
-                 box-shadow:10px 10px 0 var(--red);
-                 max-width:680px;margin:26px auto 0;padding:30px 26px}
-  .signup h2{font-family:"Titan One",sans-serif;text-transform:uppercase;
-             font-size:1.7rem;margin:0;letter-spacing:.02em}
-  .signup p{max-width:480px;margin:10px auto 22px}
-  form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  input[type=email]{font:inherit;padding:13px 14px;border:3px solid var(--ink);
-                    width:min(340px,90%);background:#fff}
-  button{font-family:"Bungee",sans-serif;text-transform:uppercase;letter-spacing:.03em;
-         background:var(--red);color:#fff;border:3px solid var(--ink);padding:12px 22px;cursor:pointer;
-         box-shadow:4px 4px 0 var(--ink)}
+  .firmline{font-family:"Rubik Spray Paint",sans-serif;font-size:clamp(1.3rem,3.6vw,2rem);
+            letter-spacing:.02em;margin:26px auto 0;color:var(--cream)}
+  /* FIRM */
+  .firm{max-width:920px;margin:0 auto;padding:44px 24px 0;text-align:center}
+  .firm .contact{margin-top:22px;font-size:1.2rem;font-weight:700}
+  .firm .contact a{color:var(--yellow);text-decoration:none}
+  /* PROJECTS */
+  .projects{max-width:920px;margin:0 auto;padding:52px 24px 8px;text-align:center}
+  .pcard{display:block;max-width:560px;margin:26px auto 0;padding:28px 24px 24px;
+         border:3px solid var(--yellow);box-shadow:10px 10px 0 var(--teal);
+         text-decoration:none;color:var(--cream)}
+  .pcard img{width:min(320px,84%);height:auto}
+  .pcard .pname{font-family:"Rubik Spray Paint",sans-serif;font-size:1.5rem;letter-spacing:.03em;
+                margin-top:16px;text-transform:uppercase}
+  .pcard .pline{font-style:italic;margin:8px auto 0;max-width:460px}
+  .pcard .status{margin-top:16px}
   /* FOOTER */
-  footer{text-align:center;padding:46px 24px 56px}
+  footer{text-align:center;padding:52px 24px 56px;margin-top:56px;border-top:3px solid var(--yellow)}
   footer img{width:min(340px,80%);height:auto}
-  footer .mail{font-weight:700;margin-top:16px;font-size:1.05rem;color:var(--cream)}
-  footer .fine{margin-top:6px;color:var(--cream)}
-  @media (max-width:640px){ .cards{grid-template-columns:1fr} }
+  footer .mail{font-weight:700;margin-top:16px;font-size:1.05rem}
+  footer .mail a{color:var(--cream);text-decoration:none}
+  footer .fine{margin-top:6px}
+  footer nav{justify-content:center;margin-top:20px}
 </style>
 </head>
 <body>
 
+  <header>
+    <a class="brand" href="/"><img src="extremed-wordmark-color.png" alt="Extremed Graphics"></a>
+    <nav>
+      <a class="nl1" href="/">Home</a>
+      <a class="nl2" href="/brick-to-brush.html">Brick to Brush</a>
+      <a class="nl3" href="/brick-to-brush.html#join">Join the list</a>
+    </nav>
+  </header>
+
   <div class="hero">
     <img class="wordmark" src="extremed-wordmark-color.png" alt="Extremed Graphics">
+    <p class="firmline">projects, one drop at a time.</p>
   </div>
 
-  <section class="b2b" id="brick-to-brush">
-    <span class="chip y">The project</span>
-    <div class="panel"><img src="b2b-lockup-on-black.png" alt="Brick to Brush"></div>
-    <p class="coverline">Somebody sent us a photo of their home. We drew it. Now we&rsquo;re going to hang it &mdash; together.</p>
+  <section class="firm">
+    <span class="chip o">The crew</span>
+    <p class="contact">Extremed Graphics, Home Edition<br>
+    <a href="mailto:ExtremedGraphics@gmail.com">ExtremedGraphics@gmail.com</a></p>
   </section>
 
-  <section class="steps">
-    <div class="hd"><span class="chip m">How it works</span></div>
-    <div class="cards">
-      <div class="card c1"><div class="n">1</div><p>Send a photo of your home.</p></div>
-      <div class="card c2"><div class="n">2</div><p>Get back your illustration, plus the Brick to Brush guide.</p></div>
-      <div class="card c3"><div class="n">3</div><p>Print it, mat it, and frame it &mdash; the guide walks you through every step.</p></div>
-    </div>
-  </section>
-
-  <section class="prices">
-    <div class="row"><span class="y">Black &amp; white, $35</span> &nbsp;&middot;&nbsp; <span class="m">Color, $50</span> &nbsp;&middot;&nbsp; <span class="o">Painted watercolor, $50</span></div>
-    <div class="sizes">Every size, same price. Print sizes 5&times;7, 8&times;10, 11&times;14, and 16&times;20.</div>
-  </section>
-
-  <section class="signup" id="join">
-    <span class="chip s">The list</span>
-    <div class="panel">
-      <h2>Join the list</h2>
-      <p>Brick to Brush news and new areas, from Extremed Graphics. That&rsquo;s all it&rsquo;s for.</p>
-      <!-- SENDER: replace this form with the Sender embed snippet when the account exists.
-           The address must post to Sender, never to this page or the repo. -->
-      <form action="#" method="post">
-        <input type="email" name="email" placeholder="Your email address" required>
-        <button type="submit">Sign up</button>
-      </form>
-    </div>
+  <section class="projects">
+    <span class="chip y">Projects</span>
+    <a class="pcard" href="/brick-to-brush.html">
+      <img src="b2b-lockup-on-black.png" alt="Brick to Brush">
+      <div class="pname">Brick to Brush</div>
+      <p class="pline">Somebody sent us a photo of their home. We drew it. Now we&rsquo;re going to hang it &mdash; together.</p>
+      <div class="status"><span class="chip m">Live</span></div>
+    </a>
   </section>
 
   <footer>
     <img src="extremed-wordmark-color.png" alt="Extremed Graphics">
-    <div class="mail">ExtremedGraphics@gmail.com</div>
+    <div class="mail"><a href="mailto:ExtremedGraphics@gmail.com">ExtremedGraphics@gmail.com</a></div>
     <div class="fine">Extremed Graphics, Home Edition</div>
+    <nav>
+      <a class="nl1" href="/">Home</a>
+      <a class="nl2" href="/brick-to-brush.html">Brick to Brush</a>
+      <a class="nl3" href="/brick-to-brush.html#join">Join the list</a>
+    </nav>
   </footer>
 
 </body>

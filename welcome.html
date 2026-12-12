@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Extremed Graphics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Londrina+Solid:wght@400;900&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414; --black:#060606; --cream:#FFF6DE; --yellow:#FFD23F; --mint:#7FD1AE;
+    --sky:#4FB3E3; --orange:#F28C28; --red:#E5323E; --brick:#E04F00; --teal:#00A588;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--black);color:var(--cream);
+       font-family:"Londrina Solid",Helvetica,Arial,sans-serif;line-height:1.55;
+       min-height:100vh;display:flex;flex-direction:column}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       text-align:center;padding:34px 24px 10px}
+  .wordmark{width:min(620px,94%);height:auto}
+  .slot{display:block;text-decoration:none;color:var(--cream);margin-top:30px}
+  .slot img{width:min(300px,78%);height:auto}
+  .slot .coverline{font-size:1.15rem;font-style:italic;max-width:520px;margin:16px auto 0}
+  .doors{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .door{display:inline-block;color:var(--ink);text-decoration:none;
+        font-family:"Bungee",sans-serif;text-transform:uppercase;letter-spacing:.05em;
+        border:3px solid var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+  .door.enter{background:var(--yellow);font-size:1.15rem;padding:16px 34px;
+              min-width:220px;box-shadow:8px 8px 0 var(--red)}
+  .door.project{background:var(--mint);font-size:.85rem;padding:10px 20px;
+                box-shadow:5px 5px 0 var(--teal)}
+  .door:hover,.door:focus-visible{transform:translate(4px,4px)}
+  .door.enter:hover,.door.enter:focus-visible{box-shadow:4px 4px 0 var(--red)}
+  .door.project:hover,.door.project:focus-visible{box-shadow:2px 2px 0 var(--teal)}
+  .door:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+  footer{text-align:center;padding:18px 24px 24px;font-weight:700}
+  footer a{color:var(--cream);text-decoration:none}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .a1{animation:rise .6s ease-out both}
+  .a2{animation:rise .6s ease-out .12s both}
+  .a3{animation:rise .6s ease-out .24s both}
+  @media (prefers-reduced-motion: reduce){
+    .a1,.a2,.a3{animation:none}
+    .door{transition:none}
+  }
+</style>
+</head>
+<body>
+
+  <main>
+    <img class="wordmark a1" src="extremed-wordmark-color.png" alt="Extremed Graphics">
+    <a class="slot a2" href="/brick-to-brush.html">
+      <img src="b2b-lockup-on-black.png" alt="Brick to Brush">
+      <p class="coverline">Somebody sent us a photo of their home. We drew it. Now we&rsquo;re going to hang it &mdash; together.</p>
+    </a>
+    <div class="doors a3">
+      <a class="door enter" href="/">Enter Extremed Graphics</a>
+      <a class="door project" href="/brick-to-brush.html">Brick to Brush</a>
+    </div>
+  </main>
+
+  <footer><a href="mailto:ExtremedGraphics@gmail.com">ExtremedGraphics@gmail.com</a></footer>
+
+</body>
+</html>
