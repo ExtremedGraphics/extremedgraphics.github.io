@@ -76,6 +76,15 @@
   footer nav{justify-content:center;margin-top:20px}
   @media (max-width:640px){ .cards{grid-template-columns:1fr} }
 </style>
+  <meta name="theme-color" content="#060606">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Brick to Brush — Extremed Graphics">
+  <meta property="og:description" content="Brick to Brush — the home illustration project from Extremed Graphics. Send a photo of your home; get a hand-drawn illustration and the guide to print, mat, and frame it yourself.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://extremedgraphics.github.io/brick-to-brush.html">
+  <meta property="og:image" content="https://extremedgraphics.github.io/b2b-lockup-on-black.png">
 </head>
 <body>
 
@@ -117,7 +126,7 @@
       <p>The Extremed Graphics list &mdash; the latest projects, news and more from Extremed Graphics.</p>
       <!-- SENDER: replace this form with the Sender embed snippet when the account exists.
            The address must post to Sender, never to this page or the repo. -->
-      <form action="#" method="post">
+      <form action="#" method="post" onsubmit="return false">
         <input type="email" name="email" placeholder="Your email address" required>
         <button type="submit">Sign up</button>
       </form>
