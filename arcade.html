@@ -17,13 +17,13 @@
     min-height:100vh; font-family:'Londrina Solid',sans-serif; color:#FFF6DE;
     display:flex; flex-direction:column; align-items:center; padding:14px 10px 30px;
   }
-  .chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:14px; }
-  .chip {
-    font-family:'Bungee',cursive; font-size:11px; letter-spacing:.04em; color:#141414;
-    background:#FFD23F; border:3px solid #141414; border-radius:0; padding:8px 12px;
-    box-shadow:3px 3px 0 #141414; text-decoration:none;
-  }
-  .chip.mint { background:#7FD1AE; } .chip.orange { background:#F28C28; } .chip.sky { background:#4FB3E3; }
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;
+         padding:16px 4px;border-bottom:3px solid #FFD23F;flex-wrap:wrap;margin-bottom:14px}
+  header .brand img{width:190px;height:auto;display:block}
+  header nav{display:flex;gap:10px;flex-wrap:wrap}
+  header nav a{color:#141414;text-decoration:none;font-family:'Bungee',sans-serif;
+        font-size:.78rem;letter-spacing:.12em;padding:7px 13px 6px;text-transform:uppercase}
+  header nav a.nl1{background:#FFD23F} header nav a.nl2{background:#7FD1AE} header nav a.nlA{background:#F28C28} header nav a.nl3{background:#4FB3E3}
 
   /* ============ THE CABINET ============ */
   .cabinet {
@@ -111,12 +111,15 @@
 </style>
 </head>
 <body>
-  <nav class="chips">
-    <a class="chip" href="#">HOME</a>
-    <a class="chip mint" href="#">BRICK TO BRUSH</a>
-    <a class="chip orange" href="#">COIN-OP</a>
-    <a class="chip sky" href="#">JOIN THE LIST</a>
-  </nav>
+  <header>
+    <a class="brand" href="/"><img src="extremed-wordmark-color.png" alt="Extremed Graphics"></a>
+    <nav>
+      <a class="nl1" href="/">Home</a>
+      <a class="nl2" href="/brick-to-brush.html">Brick to Brush</a>
+      <a class="nlA" href="/arcade.html">Coin-Op</a>
+      <a class="nl3" href="/brick-to-brush.html#join">Join the list</a>
+    </nav>
+  </header>
 
   <div class="cabinet">
     <div class="marquee"><h1>EXTREMED COIN-OP</h1></div>
@@ -126,7 +129,7 @@
         <button class="on" data-game="golf">MINI GOLF</button>
         <button data-game="snake">SNAKE</button>
         <button data-game="hoop">HOOP SHOT</button>
-        <button data-game="joust">LAWN JOUST</button>
+        <button data-game="joust" style="font-size:9px;line-height:1.25">HONEY, I EXTREMED THE KIDS</button>
         <button data-game="pacman">PAC-MAN</button>
         <button data-game="kong">DONKEY KONG</button>
       </div>
@@ -157,11 +160,12 @@
     <div class="coin"><div class="slot"></div><span>INSERT COIN · 25¢</span><div class="slot"></div></div>
   </div>
 
-  <p class="note">Mini golf plays on the glass — <b>drag back from the ball and let go</b>. The pad rides Snake, Pac-Man and the Joust, and climbs for Kong — <b>A</b> flaps and jumps. The buttons are real: they press, and START starts.</p>
+  <p class="note">Mini golf plays on the glass — <b>drag back from the ball and let go</b>. The pad rides Snake, Pac-Man and Honey, I Extremed the Kids, and climbs for Kong — <b>A</b> flaps and jumps. The buttons are real: they press, and START starts.</p>
 
 <script>
   var frame = document.getElementById('game');
   function loadGame(key){
+    curGame = key;
     var doc = document.getElementById('g-' + key).textContent.replace(/<\\\//g, '</');
     frame.srcdoc = doc;
     try { history.replaceState(null, '', '#' + key); } catch(e) {}
@@ -173,22 +177,37 @@
     loadGame(startKey);
   });
 
-  function key(k, code) {
+  var curGame = 'golf';
+  var KC = { ' ':32, 'Enter':13, 'ArrowLeft':37, 'ArrowUp':38, 'ArrowRight':39, 'ArrowDown':40 };
+  function sendKey(type, k, code) {
     try {
       var w = frame.contentWindow, d = frame.contentDocument;
-      var ev = new w.KeyboardEvent('keydown', {key:k, code:code||k, bubbles:true});
-      d.dispatchEvent(ev); d.body && d.body.dispatchEvent(ev);
+      var kc = KC[k] || 0;
+      var ev = new w.KeyboardEvent(type, {key:k, code:code||k, keyCode:kc, which:kc, bubbles:true, cancelable:true});
+      d.dispatchEvent(ev); if (d.body) d.body.dispatchEvent(ev);
     } catch(e) {}
+  }
+  function key(k, code) {
+    sendKey('keydown', k, code);
+    setTimeout(function(){ sendKey('keyup', k, code); }, 90);
     frame.focus();
+  }
+  function pacStart() {
+    try {
+      var el = frame.contentDocument.querySelector('.button#newGame');
+      if (el && el.offsetParent !== null) { el.click(); frame.focus(); return true; }
+    } catch(e) {}
+    return false;
   }
   document.querySelectorAll('.rail button').forEach(function(b){
     b.addEventListener('click', function(){
       document.querySelectorAll('.rail button').forEach(function(x){x.classList.remove('on')});
-      b.classList.add('on'); loadGame(b.dataset.game);
+      b.classList.add('on'); curGame = b.dataset.game.indexOf('pacman') > -1 ? 'pacman' : b.dataset.game;
+      loadGame(b.dataset.game);
     });
   });
-  document.getElementById('btnStart').addEventListener('click', function(){ key(' ', 'Space'); });
-  document.getElementById('btnA').addEventListener('click', function(){ key(' ', 'Space'); });
+  document.getElementById('btnStart').addEventListener('click', function(){ if (curGame === 'pacman' && pacStart()) return; key(' ', 'Space'); });
+  document.getElementById('btnA').addEventListener('click', function(){ if (curGame === 'pacman' && pacStart()) return; key(' ', 'Space'); });
   document.getElementById('btnB').addEventListener('click', function(){ key('Enter', 'Enter'); });
 
   /* stick pad: ball in the centre, push it toward a direction */
@@ -203,12 +222,15 @@
     var d = '';
     if (Math.abs(dx) > 10 || Math.abs(dy) > 10)
       d = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'ArrowRight' : 'ArrowLeft') : (dy > 0 ? 'ArrowDown' : 'ArrowUp');
-    if (d && d !== padDir) { key(d, d); padDir = d; }
-    if (!d) padDir = '';
+    if (d !== padDir) {
+      if (padDir) sendKey('keyup', padDir, padDir);
+      if (d) sendKey('keydown', d, d);
+      padDir = d;
+    }
   }
-  ball.addEventListener('pointerdown', function(e){ padOn = true; ball.setPointerCapture(e.pointerId); padMove(e); });
-  ball.addEventListener('pointermove', padMove);
-  ['pointerup','pointercancel'].forEach(function(t2){ ball.addEventListener(t2, function(){ padOn = false; padDir=''; ball.style.transform=''; }); });
+  pad.addEventListener('pointerdown', function(e){ padOn = true; try { pad.setPointerCapture(e.pointerId); } catch(err) {} padMove(e); });
+  pad.addEventListener('pointermove', padMove);
+  ['pointerup','pointercancel'].forEach(function(t2){ pad.addEventListener(t2, function(){ padOn = false; if (padDir) sendKey('keyup', padDir, padDir); padDir=''; ball.style.transform=''; }); });
 </script>
 <script type="text/html" id="g-golf">
 <!DOCTYPE html>
