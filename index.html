@@ -43,25 +43,21 @@
   .firm{max-width:920px;margin:0 auto;padding:44px 24px 0;text-align:center}
   .firm .contact{margin-top:22px;font-size:1.2rem;font-weight:700}
   .firm .contact a{color:var(--yellow);text-decoration:none}
-  /* PROJECTS */
-  .projects{max-width:920px;margin:0 auto;padding:52px 24px 8px;text-align:center}
-  .pcard{display:block;max-width:560px;margin:26px auto 0;padding:28px 24px 24px;
-         border:3px solid var(--yellow);box-shadow:10px 10px 0 var(--teal);
-         text-decoration:none;color:var(--cream)}
-  .pcard img{width:min(320px,84%);height:auto}
-  .pcard .pname{font-family:"Rubik Spray Paint",sans-serif;font-size:1.5rem;letter-spacing:.03em;
-                margin-top:16px;text-transform:uppercase}
-  .pcard .pline{font-style:italic;margin:8px auto 0;max-width:460px}
-  .pcard .status{margin-top:16px}
-
-  .chip.r{background:var(--red);color:var(--cream)}
-  .acard{display:block;max-width:560px;margin:26px auto 0;padding:28px 24px 24px;
-         border:3px solid var(--yellow);box-shadow:10px 10px 0 var(--red);
-         text-decoration:none;color:var(--cream)}
-  .acard .aname{font-family:"Rubik Spray Paint",sans-serif;font-size:1.5rem;letter-spacing:.03em;
-                text-transform:uppercase}
-  .acard .aline{margin:10px auto 0;max-width:460px;font-style:italic}
-  .acard .status{margin-top:16px}
+  /* PROJECT INDEX — the roster is the page: numbered drops, names as doors */
+  .index{max-width:920px;margin:0 auto;padding:48px 24px 8px}
+  .index .head{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:8px}
+  .drop{display:flex;align-items:center;gap:22px;text-decoration:none;color:var(--cream);
+        padding:26px 10px;border-bottom:3px solid #2a2a2a}
+  .drop:first-of-type{border-top:3px solid #2a2a2a;margin-top:22px}
+  .drop .no{font-family:"Rubik Spray Paint",sans-serif;font-size:clamp(1.6rem,5vw,2.4rem);
+            color:var(--yellow);min-width:2.2em;text-align:right}
+  .drop img.mark{width:104px;height:auto;flex:none}
+  .drop .who{flex:1;min-width:0}
+  .drop .dname{font-family:"Rubik Spray Paint",sans-serif;font-size:clamp(1.25rem,4vw,1.7rem);
+               letter-spacing:.03em;text-transform:uppercase}
+  .drop .dline{font-style:italic;margin-top:4px}
+  .drop .status{flex:none}
+  @media (max-width:560px){ .drop{gap:14px} .drop img.mark{width:72px} }
   /* FOOTER */
   footer{text-align:center;padding:52px 24px 56px;margin-top:56px;border-top:3px solid var(--yellow)}
   footer img{width:min(340px,80%);height:auto}
@@ -87,7 +83,6 @@
     <nav>
       <a class="nl1" href="/">Home</a>
       <a class="nl2" href="/brick-to-brush.html">Brick to Brush</a>
-      <a class="nlA" href="/arcade.html">Coin-Op</a>
       <a class="nl3" href="/brick-to-brush.html#join">Join the list</a>
     </nav>
   </header>
@@ -95,26 +90,18 @@
   <div class="hero">
     <img class="wordmark" src="extremed-wordmark-color.png" alt="Extremed Graphics">
     <p class="firmline">projects, one drop at a time.</p>
-    <img class="heroart" src="hero-neon.jpg" alt="">
   </div>
 
-  <section class="projects">
-    <span class="chip y">Projects</span>
-    <a class="pcard" href="/brick-to-brush.html">
-      <img src="b2b-lockup-on-black.png" alt="Brick to Brush">
-      <div class="pname">Brick to Brush</div>
-      <p class="pline">Somebody sent us a photo of their home. We drew it. Now we&rsquo;re going to hang it &mdash; together.</p>
-      <div class="status"><span class="chip m">Live</span></div>
-    </a>
-  </section>
-
-  <section class="projects">
-    <span class="chip r">Coin-Op</span>
-    <a class="acard" href="/arcade.html">
-      <img class="aart" src="coinop-marquee.jpg" alt="Extremed Coin-Op">
-      <div class="aname">Extremed Coin-Op</div>
-      <p class="aline">The cabinets are on. Step up and play a few while you look around.</p>
-      <div class="status"><span class="chip m">Play</span></div>
+  <section class="index">
+    <div class="head"><span class="chip y">Projects</span></div>
+    <a class="drop" href="/brick-to-brush.html">
+      <span class="no">01</span>
+      <img class="mark" src="b2b-lockup-on-black.png" alt="">
+      <span class="who">
+        <span class="dname">Brick to Brush</span>
+        <span class="dline" style="display:block">Somebody sent us a photo of their home. We drew it. Now we&rsquo;re going to hang it &mdash; together.</span>
+      </span>
+      <span class="status"><span class="chip m">Live</span></span>
     </a>
   </section>
 
@@ -125,7 +112,6 @@
     <nav>
       <a class="nl1" href="/">Home</a>
       <a class="nl2" href="/brick-to-brush.html">Brick to Brush</a>
-      <a class="nlA" href="/arcade.html">Coin-Op</a>
       <a class="nl3" href="/brick-to-brush.html#join">Join the list</a>
     </nav>
   </footer>
