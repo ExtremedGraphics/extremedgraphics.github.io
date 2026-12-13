@@ -63,7 +63,9 @@
     box-shadow:inset 0 0 0 2px #2e2e2e, inset 0 0 26px #000, 0 4px 0 rgba(0,0,0,.6);
   }
   .screen { position:relative; border-radius:10px; overflow:hidden; background:#000; aspect-ratio:4/4.3; }
-  .screen iframe { width:100%; height:100%; border:0; display:block; }
+  .screen iframe { width:100%; height:100%; border:0; display:block; touch-action:none; }
+  .deck, .deck button, .pad { touch-action:none; }
+  body { overscroll-behavior:none; }
   .screen::after {
     content:''; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(115deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.03) 28%, transparent 45%);
@@ -160,7 +162,7 @@
     <div class="coin"><div class="slot"></div><span>INSERT COIN · 25¢</span><div class="slot"></div></div>
   </div>
 
-  <p class="note">Mini golf plays on the glass — <b>drag back from the ball and let go</b>. The pad rides Snake, Pac-Man and Honey, I Extremed the Kids, and climbs for Kong — <b>A</b> flaps and jumps. The buttons are real: they press, and START starts.</p>
+  <p class="note">Pick a game up top — <b>START</b> starts every one of them. <b>Mini Golf:</b> drag back from the ball on the glass and let go. <b>Snake:</b> steer with the pad. <b>Pac-Man:</b> START begins — or tap NEW GAME in the glass — then steer with the pad. <b>Honey, I Extremed the Kids:</b> hold the pad to ride, tap <b>A</b> to flap — higher kid wins the joust. <b>Donkey Kong:</b> the pad runs and climbs, <b>A</b> jumps. <b>Hoop Shot:</b> drag on the glass to shoot.</p>
 
 <script>
   var frame = document.getElementById('game');
@@ -195,7 +197,7 @@
   function pacStart() {
     try {
       var el = frame.contentDocument.querySelector('.button#newGame');
-      if (el && el.offsetParent !== null) { el.click(); frame.focus(); return true; }
+      if (el && el.getClientRects().length > 0) { el.click(); frame.focus(); return true; }
     } catch(e) {}
     return false;
   }
@@ -206,9 +208,20 @@
       loadGame(b.dataset.game);
     });
   });
-  document.getElementById('btnStart').addEventListener('click', function(){ if (curGame === 'pacman' && pacStart()) return; key(' ', 'Space'); });
-  document.getElementById('btnA').addEventListener('click', function(){ if (curGame === 'pacman' && pacStart()) return; key(' ', 'Space'); });
-  document.getElementById('btnB').addEventListener('click', function(){ key('Enter', 'Enter'); });
+  function wireBtn(id, k, code) {
+    var el = document.getElementById(id);
+    el.addEventListener('pointerdown', function(e){
+      e.preventDefault();
+      if (curGame === 'pacman' && pacStart()) return;
+      sendKey('keydown', k, code);
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(tp){
+      el.addEventListener(tp, function(){ sendKey('keyup', k, code); });
+    });
+  }
+  wireBtn('btnStart', ' ', 'Space');
+  wireBtn('btnA', ' ', 'Space');
+  wireBtn('btnB', 'Enter', 'Enter');
 
   /* stick pad: ball in the centre, push it toward a direction */
   var pad = document.getElementById('pad'), ball = document.getElementById('ball'),
@@ -7979,12 +7992,9 @@ function geronimo() {
 		};
 
 		this.newGame = function () {
-			var r = confirm("Are you sure you want to restart?");
-			if (r) {
-				console.log("new Game");
-				this.init(0);
-				this.forceResume();
-			}
+			console.log("new Game");
+			this.init(0);
+			this.forceResume();
 		};
 
 		this.nextLevel = function () {
