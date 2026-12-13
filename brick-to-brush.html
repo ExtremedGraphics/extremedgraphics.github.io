@@ -85,6 +85,24 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://extremedgraphics.github.io/brick-to-brush.html">
   <meta property="og:image" content="https://extremedgraphics.github.io/b2b-lockup-on-black.png">
+<script>
+  (function (s, e, n, d, er) {
+    s['Sender'] = er;
+    s[er] = s[er] || function () {
+      (s[er].q = s[er].q || []).push(arguments)
+    }, s[er].l = 1 * new Date();
+    s[er].on = function (event, callback) {
+      s[er].listeners = s[er].listeners || {};
+      (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+    };
+    var a = e.createElement(n),
+      m = e.getElementsByTagName(n)[0];
+    a.async = 1;
+    a.src = d;
+    m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+  sender('9d8f709af10108')
+</script>
 </head>
 <body>
 
@@ -123,14 +141,7 @@
   <section class="signup" id="join">
     <span class="chip s">The list</span>
     <div class="panel">
-      <h2>Join the list</h2>
-      <p>The Extremed Graphics list &mdash; the latest projects, news and more from Extremed Graphics.</p>
-      <!-- SENDER: replace this form with the Sender embed snippet when the account exists.
-           The address must post to Sender, never to this page or the repo. -->
-      <form action="#" method="post" onsubmit="return false">
-        <input type="email" name="email" placeholder="Your email address" required>
-        <button type="submit">Sign up</button>
-      </form>
+      <div style="text-align: left" class="sender-form-field" data-sender-form-id="85fdb906837ab9bc8xN"></div>
     </div>
   </section>
 
